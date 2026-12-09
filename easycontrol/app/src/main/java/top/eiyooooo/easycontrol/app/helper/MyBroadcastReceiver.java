@@ -14,6 +14,7 @@ import android.os.Build;
 import top.eiyooooo.easycontrol.app.adb.Adb;
 import top.eiyooooo.easycontrol.app.entity.AppData;
 import top.eiyooooo.easycontrol.app.entity.Device;
+import top.eiyooooo.easycontrol.app.BuildConfig;
 import top.eiyooooo.easycontrol.app.R;
 import top.eiyooooo.easycontrol.app.client.Client;
 
@@ -22,8 +23,8 @@ import java.util.Objects;
 
 public class MyBroadcastReceiver extends BroadcastReceiver {
 
-  private static final String ACTION_USB_PERMISSION = "top.eiyooooo.easycontrol.app.USB_PERMISSION";
-  private static final String ACTION_CONTROL = "top.eiyooooo.easycontrol.app.CONTROL";
+  private static final String ACTION_USB_PERMISSION = BuildConfig.APPLICATION_ID + ".USB_PERMISSION";
+  private static final String ACTION_CONTROL = BuildConfig.APPLICATION_ID + ".CONTROL";
   private static final String ACTION_SCREEN_OFF = "android.intent.action.SCREEN_OFF";
   public static final String ACTION_CONFIGURATION_CHANGED = "android.intent.action.CONFIGURATION_CHANGED";
 

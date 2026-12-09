@@ -11,3 +11,7 @@ easycontrol/app/src/main/res/raw/easycontrol_server.jar
 
 easycontrol/server/build
 easycontrol/server/.gradle
+# 正式签名文件，千万不要提交
+easycontrol/keystore.properties
+*.jks
+*.keystore

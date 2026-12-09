@@ -1,46 +1,39 @@
-# 易控车机版(Easycontrol_For_Car)
-[![GitHub license](https://img.shields.io/github/license/eiyooooo/Easycontrol_For_Car.svg)](https://github.com/eiyooooo/Easycontrol_For_Car/blob/main/LICENSE)
-[![GitHub release](https://img.shields.io/github/release/eiyooooo/Easycontrol_For_Car.svg)](https://GitHub.com/eiyooooo/Easycontrol_For_Car/releases/)
-[![Github all releases](https://img.shields.io/github/downloads/eiyooooo/Easycontrol_For_Car/total.svg)](https://GitHub.com/eiyooooo/Easycontrol_For_Car/releases/)
+# 车镜（CarMirror）
 
-## 注意
+把安卓手机的屏幕镜像到安卓车机上，并在车机上直接操控手机，还可以把单个手机应用流转到车机。
 
-#### “易控车机版”**永久免费**，不会收取任何费用，也不会强制要求捐赠。请勿相信任何收费的“易控车机版”，以免上当受骗
+**手机上不需要安装任何软件**：车机通过 ADB（USB 调试 / 无线调试）连接手机，临时推送一个服务端程序，用来录屏、传音频、注入触摸，断开后不留任何东西。
 
-#### 本软件开源许可证为**GPL-3.0**，任何人可以免费使用、修改、分发，但请遵守开源许可证的规定
+## ⚠️ 永久免费
 
-#### 本项目唯一地址为(<https://github.com/eiyooooo/Easycontrol_For_Car>)
+**车镜永久免费，不收取任何费用，也不包含广告。** 任何收费的“车镜”都不是本项目发布的，请勿上当。
 
-#### 反馈问题请到[Issues](https://github.com/eiyooooo/Easycontrol_For_Car/issues)，功能建议请到[Discussions](https://github.com/eiyooooo/Easycontrol_For_Car/discussions)
+本项目使用 **GPL-3.0** 许可证：任何人都可以免费使用、修改、再分发。但修改后的版本**必须以同样的 GPL-3.0 许可证公开全部源代码**，任何人都能免费获取。
 
-## 简介
-本软件可实现手机屏幕镜像到车机、手机应用流转到车机
+## 来源与致谢
 
-车机支持：能够安装第三方软件、基于安卓系统的车机
+本项目 fork 自 [易控车机版（Easycontrol_For_Car）](https://github.com/eiyooooo/Easycontrol_For_Car) V1.6.10，作者 eiyooooo，GPL-3.0。
+它又基于 [易控（Easycontrol）](https://github.com/mingzhixian/Easycontrol) 和 [scrcpy](https://github.com/Genymobile/scrcpy)。感谢以上项目的作者。
 
-手机支持：能够打开开发者调试(ADB)功能、基于安卓系统的手机
+相对上游的修改见 [CHANGES.md](CHANGES.md)。
 
-## 安装包及更新日志
-- [点击此处前往](https://github.com/eiyooooo/Easycontrol_For_Car/releases)
+## 使用要求
+
+- **车机**：基于安卓、可以安装第三方软件
+- **手机**：安卓，能打开“开发者选项 → USB 调试 / 无线调试”
+  - 部分品牌（如小米 / 红米）还需要打开“USB 调试（安全设置）”，否则无法用车机点击手机
 
 ## 使用说明
-- 建议在软件内阅读
-  - 首次打开软件将会显示
-  - 亦可在软件设置中再次打开
-- [点击此处前往](HOW_TO_USE.md)
 
-## 关于开发版本编译
-如有需要开发版本请自行[编译](HOW_TO_BUILD.md)
+见 [HOW_TO_USE.md](HOW_TO_USE.md)，软件内“设置 → 使用说明”也可以查看。
+
+## 编译
+
+见 [BUILD_WINDOWS.md](BUILD_WINDOWS.md)。
 
 ## 截图
+
 <img src="pic/screenshot/main.webp" width="300px">
 <img src="pic/screenshot/small.webp" width="300px">
 <img src="pic/screenshot/small_landscape.webp" width="300px">
 <img src="pic/screenshot/full.webp" width="300px">
-
-## 捐赠鼓励
-
-如果您觉得我的软件对您有帮助，可以赞助我，十分感谢！
-
-<img src="pic/other/wechat.webp" width="200px">
-<img src="pic/other/alipay.webp" width="200px">

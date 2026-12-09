@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">EasyControl</string>
+  <string name="app_name">CarMirror</string>
 
   <!-- 主页 -->
   <string name="main_poem">Unregulated driving, loved ones end up in tears.</string>
-  <string name="car_version_message">If you like the car version\nYou can left a star on the car version GitHub repository🙇</string>
+  <string name="car_version_message">Based on the open-source project Easycontrol_For_Car\nAlways free, licensed under GPL-3.0</string>
   <string name="main_float_permission">Please grant floating window permission.\nOtherwise, the software functions are incomplete.</string>
   <string name="main_float_permission_button">Go authorize</string>
   <string name="main_no_float_mode_button">Always full</string>

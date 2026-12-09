@@ -1,24 +1,49 @@
 plugins {
-  id 'com.android.application' version '8.1.3'
+  id 'com.android.application' version '8.7.3'
 }
 
+// 可选的正式签名：在 easycontrol 目录下放一个 keystore.properties（不要提交到 Git），内容见 BUILD_WINDOWS.md
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+  keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// 项目主页地址，在 gradle.properties 里修改 carmirror.projectUrl
+def projectUrl = (project.findProperty('carmirror.projectUrl') ?: 'https://github.com/eiyooooo/Easycontrol_For_Car').toString()
+
 android {
+  // namespace 保持上游的 Java 包名不变，只修改 applicationId，避免大规模改包名引入错误
   namespace 'top.eiyooooo.easycontrol.app'
   compileSdk 34
 
   defaultConfig {
-    applicationId 'top.eiyooooo.easycontrol.app'
+    applicationId 'io.github.carmirror'
     minSdk 21
     targetSdk 34
-    versionCode 10610
-    versionName "1.6.10"
+    versionCode 20000
+    versionName "2.0.0"
     ndk {
       abiFilters "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
     }
+    buildConfigField "String", "PROJECT_URL", "\"${projectUrl}\""
+    buildConfigField "String", "UPSTREAM_URL", "\"https://github.com/eiyooooo/Easycontrol_For_Car\""
   }
 
-  viewBinding {
-    enabled = true
+  buildFeatures {
+    viewBinding true
+    buildConfig true
+  }
+
+  signingConfigs {
+    release {
+      if (keystorePropsFile.exists()) {
+        storeFile rootProject.file(keystoreProps['storeFile'])
+        storePassword keystoreProps['storePassword']
+        keyAlias keystoreProps['keyAlias']
+        keyPassword keystoreProps['keyPassword']
+      }
+    }
   }
 
   buildTypes {
@@ -32,6 +57,9 @@ android {
       minifyEnabled true
       shrinkResources true
       proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+      if (keystorePropsFile.exists()) {
+        signingConfig signingConfigs.release
+      }
     }
   }
 
@@ -40,10 +68,15 @@ android {
     targetCompatibility JavaVersion.VERSION_1_8
   }
 
-  packagingOptions {
+  packaging {
     resources.excludes.add("META-INF/*")
   }
 
+}
+
+// 编译 app 之前自动编译手机端 server，并复制到 res/raw/easycontrol_server.jar
+tasks.named('preBuild') {
+  dependsOn ':server:copyRelease'
 }
 
 dependencies {
