@@ -91,6 +91,8 @@ public class MainActivity extends Activity {
   @Override
   protected void onResume() {
     ConnectHelper.status = true;
+    // 从配对页面返回时刷新设备列表（配对成功会自动添加设备）
+    if (deviceListAdapter != null) deviceListAdapter.update();
     if (!AppData.setting.getAlwaysFullMode() && !haveOverlayPermission()) createAlert();
     else {
       if (!Client.allClient.isEmpty()) {

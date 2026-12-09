@@ -18,6 +18,9 @@ public class AdbProtocol {
   public static final int CMD_OKAY = 0x59414b4f;
   public static final int CMD_CLSE = 0x45534c43;
   public static final int CMD_WRTE = 0x45545257;
+  // Android 11+ 无线调试（TLS）端口在收到 CNXN 后会回复 STLS，要求升级为 TLS 连接
+  public static final int CMD_STLS = 0x534c5453;
+  public static final int STLS_VERSION = 0x01000000;
 
   public static final int CONNECT_VERSION = 0x01000000;
   public static final int CONNECT_MAXDATA = 15 * 1024;
@@ -26,6 +29,10 @@ public class AdbProtocol {
 
   public static ByteBuffer generateConnect() {
     return generateMessage(CMD_CNXN, CONNECT_VERSION, CONNECT_MAXDATA, CONNECT_PAYLOAD);
+  }
+
+  public static ByteBuffer generateStls() {
+    return generateMessage(CMD_STLS, STLS_VERSION, 0, null);
   }
 
   public static ByteBuffer generateAuth(int type, byte[] data) {

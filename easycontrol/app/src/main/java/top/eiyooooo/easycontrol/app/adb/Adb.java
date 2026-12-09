@@ -41,17 +41,41 @@ public class Adb {
 
   public Adb(String uuid, String address, AdbKeyPair keyPair) throws Exception {
     this.uuid = uuid;
-    Pair<String, Integer> addressPair = PublicTools.getIpAndPort(address);
-    channel = new TcpChannel(addressPair.first, addressPair.second, false);
+    channel = openTcp(uuid, address, false);
     connect(keyPair);
     startServerThread.start();
   }
 
   public Adb(String address, AdbKeyPair keyPair) throws Exception {
     this.uuid = null;
-    Pair<String, Integer> addressPair = PublicTools.getIpAndPort(address);
-    channel = new TcpChannel(addressPair.first, addressPair.second, true);
+    channel = openTcp(null, address, true);
     connect(keyPair);
+  }
+
+  // 建立 TCP 连接。如果连不上（Android 11+ 无线调试端口每次都会变），用 mDNS 找到手机当前的端口再试一次
+  private static TcpChannel openTcp(String uuid, String address, boolean test) throws Exception {
+    Pair<String, Integer> addressPair = PublicTools.getIpAndPort(address);
+    try {
+      return new TcpChannel(addressPair.first, addressPair.second, test);
+    } catch (IOException e) {
+      AdbMdns.Service service = AdbMdns.findConnectService(AppData.main, addressPair.first);
+      if (service == null || service.port == addressPair.second) {
+        throw new Exception(AppData.main.getString(R.string.error_adb_unreachable), e);
+      }
+      TcpChannel tcpChannel = new TcpChannel(addressPair.first, service.port, test);
+      // 只有普通的 IP:端口 格式才自动更新保存的地址
+      if (uuid != null && address.equals(addressPair.first + ":" + addressPair.second)) {
+        try {
+          Device device = AppData.dbHelper.getByUUID(uuid);
+          if (device != null) {
+            device.address = addressPair.first + ":" + service.port;
+            AppData.dbHelper.update(device);
+          }
+        } catch (Exception ignored) {
+        }
+      }
+      return tcpChannel;
+    }
   }
 
   public Adb(String uuid, UsbDevice usbDevice, AdbKeyPair keyPair) throws Exception {
@@ -65,6 +89,21 @@ public class Adb {
     // 连接ADB并认证
     channel.write(AdbProtocol.generateConnect());
     AdbProtocol.AdbMessage message = AdbProtocol.AdbMessage.parseAdbMessage(channel);
+    // Android 11+ 无线调试端口：先升级为 TLS，用配对证书认证
+    if (message.command == AdbProtocol.CMD_STLS) {
+      if (!(channel instanceof TcpChannel)) {
+        channel.close();
+        throw new Exception("ADB connect error: unexpected STLS");
+      }
+      channel.write(AdbProtocol.generateStls());
+      try {
+        ((TcpChannel) channel).upgradeToTls();
+      } catch (Exception e) {
+        channel.close();
+        throw new Exception(AppData.main.getString(R.string.error_adb_tls_failed), e);
+      }
+      message = AdbProtocol.AdbMessage.parseAdbMessage(channel);
+    }
     if (message.command == AdbProtocol.CMD_AUTH) {
       channel.write(AdbProtocol.generateAuth(AdbProtocol.AUTH_TYPE_SIGNATURE, keyPair.signPayload(message.payload)));
       message = AdbProtocol.AdbMessage.parseAdbMessage(channel);
@@ -75,7 +114,7 @@ public class Adb {
     }
     if (message.command != AdbProtocol.CMD_CNXN) {
       channel.close();
-      throw new Exception("ADB connect error");
+      throw new Exception(AppData.main.getString(R.string.error_adb_auth_failed));
     }
     MAX_DATA = message.arg1;
     if (uuid == null) {

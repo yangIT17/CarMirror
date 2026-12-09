@@ -2,6 +2,16 @@
 
 上游：易控车机版（Easycontrol_For_Car）V1.6.10，https://github.com/eiyooooo/Easycontrol_For_Car
 
+## 2.1.0
+
+- **Android 11 及以上的手机不再需要 5555 端口**：直接用“无线调试”的加密（TLS）端口连接，用配对证书认证；Android 10 及以下继续用 5555 / USB
+- **重做无线配对页面**：自动搜索处于配对状态的手机，只需要输入 6 位配对码；配对成功后自动找到连接端口并添加设备
+- 无线调试端口变了（手机重启、重新打开无线调试）时，连接会通过 mDNS 自动找到新端口，并更新保存的地址
+- 连接失败时显示具体原因（连不上 / 没配对 / 手机拒绝授权），不再只显示 ADB connect error
+- 新增 Conscrypt 依赖，让老车机系统也支持 TLS 1.3
+- 配对证书有效期从 1 天改为 10 年；手机“已配对设备”里显示的名字改为 CarMirror-xxxx
+- 从配对页面返回主页面时自动刷新设备列表
+
 ## 2.0.0
 
 - 应用改名为“车镜 / CarMirror”，applicationId 改为 `io.github.carmirror`，可以和原版同时安装

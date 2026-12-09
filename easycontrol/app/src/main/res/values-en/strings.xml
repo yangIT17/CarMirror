@@ -220,4 +220,29 @@
   <string name="start_display_mirroring">Display mirroring</string>
   <string name="start_application_transfer">Application transfer</string>
 
+  <string name="pair_title">Wireless pairing</string>
+  <string name="pair_step1_title">Step 1: Show the pairing code on your phone</string>
+  <string name="pair_step1_detail">Connect the phone and head unit to the same Wi-Fi (or the head unit to the phone\'s hotspot), then on the phone open:\nSettings → Developer options → Wireless debugging → Pair device with pairing code\nKeep that dialog open.</string>
+  <string name="pair_step2_title">Step 2: Enter the pairing code</string>
+  <string name="pair_searching">Searching for your phone…</string>
+  <string name="pair_found">Found phone %1$s\nEnter the 6-digit code shown on the phone</string>
+  <string name="pair_not_found">Phone not found yet, still searching…\nKeep the pairing dialog open on the phone and make sure both are on the same network. You can also enter it manually below.</string>
+  <string name="pair_code_hint">6-digit code</string>
+  <string name="pair_run_pair">Pair and add device</string>
+  <string name="pair_running">Pairing…</string>
+  <string name="pair_need_ip">Phone not found yet. Wait for the search, or enter the IP and pairing port manually below</string>
+  <string name="pair_need_code">Please enter the 6-digit pairing code</string>
+  <string name="pair_failed_detail">❌ Pairing failed: check the code, and make sure the pairing dialog is still open on the phone</string>
+  <string name="pair_finding_port">Paired. Looking for the phone\'s connection port…</string>
+  <string name="pair_added">✅ Added device %1$s\nGo back and tap it to connect</string>
+  <string name="pair_added_warn">⚠️ Added device %1$s, but the test connection failed: %2$s</string>
+  <string name="pair_no_connect_port">Paired, but the wireless debugging port was not found.\nCheck "IP address &amp; Port" on the phone\'s Wireless debugging page and add the device manually.</string>
+  <string name="pair_manual">▸ Can\'t find the phone? Manual input / advanced</string>
+  <string name="pair_manual_detail">The "Pair device with pairing code" dialog shows the IP address and port (this is the pairing port).</string>
+  <string name="pair_legacy">Compatibility mode: open port 5555</string>
+  <string name="pair_legacy_detail">Usually not needed. Only use it if the new method fails: enter the port shown on the phone\'s Wireless debugging page.</string>
+  <string name="pair_device_name">Phone %1$s</string>
+  <string name="error_adb_unreachable">Cannot reach the phone: make sure Wireless debugging (or port 5555) is on and both are on the same network</string>
+  <string name="error_adb_tls_failed">Secure connection failed: please pair first on the Wireless pairing page</string>
+  <string name="error_adb_auth_failed">The phone refused the connection: tap Allow on the "Allow debugging?" dialog (tick "Always allow")</string>
 </resources>

@@ -22,3 +22,10 @@
 -dontwarn org.bouncycastle.**
 -keep class org.bouncycastle.jcajce.provider.** { *; }
 -keep class org.bouncycastle.jce.provider.** { *; }
+
+# Conscrypt（TLS 1.3）
+-keep class org.conscrypt.** { *; }
+-dontwarn org.conscrypt.**
+# libadb-android
+-keep class io.github.muntashirakon.adb.** { *; }
+-dontwarn io.github.muntashirakon.adb.**

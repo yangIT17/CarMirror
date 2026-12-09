@@ -30,13 +30,28 @@ public class AdbPairManager extends AbsAdbConnectionManager {
         INSTANCE = new AdbPairManager();
     }
 
+    // 获取（必要时初始化）配对证书，TLS 连接和配对共用同一套证书
+    public static synchronized AdbPairManager ensure() throws Exception {
+        if (!(INSTANCE instanceof AdbPairManager)) init();
+        return (AdbPairManager) INSTANCE;
+    }
+
+    public PrivateKey pairPrivateKey() {
+        return mPrivateKey;
+    }
+
+    public java.security.cert.X509Certificate pairCertificate() throws CertificateException, CertificateEncodingException {
+        return (java.security.cert.X509Certificate) CertificateFactory.getInstance("X.509")
+                .generateCertificate(new ByteArrayInputStream(mCertificate.getEncoded()));
+    }
+
     public static String keyName;
     private PrivateKey mPrivateKey;
     private Certificate mCertificate;
 
     private AdbPairManager() throws Exception {
         setApi(Build.VERSION_CODES.R);
-        keyName = "Easycontrol_For_Car-unknown";
+        keyName = "CarMirror-unknown";
         mPrivateKey = readPrivateKeyFromFile();
         mCertificate = readCertificateFromFile();
         if (mPrivateKey != null && mCertificate != null) {
@@ -52,7 +67,7 @@ public class AdbPairManager extends AbsAdbConnectionManager {
             keyName = getKeyName(mPrivateKey);
             String subject = "CN=" + keyName;
             String algorithmName = "SHA512withRSA";
-            long expiryDate = System.currentTimeMillis() + 86400000;
+            long expiryDate = System.currentTimeMillis() + 86400000L * 3650;
             CertificateExtensions certificateExtensions = new CertificateExtensions();
             certificateExtensions.set("SubjectKeyIdentifier", new SubjectKeyIdentifierExtension(
                     new KeyIdentifier(publicKey).getIdentifier()));
@@ -80,7 +95,7 @@ public class AdbPairManager extends AbsAdbConnectionManager {
     }
 
     public static void regenerateKey() throws Exception {
-        INSTANCE.close();
+        if (INSTANCE != null) INSTANCE.close();
         File privateKeyFile = new File(AppData.main.getFilesDir(), "pair_private.key");
         File certFile = new File(AppData.main.getFilesDir(), "pair_cert.pem");
         if (privateKeyFile.exists()) {
@@ -160,7 +175,7 @@ public class AdbPairManager extends AbsAdbConnectionManager {
         EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(privateKey.getEncoded());
         int hashCode = keyFactory.generatePrivate(privateKeySpec).hashCode();
         String hash = hashCode >= 0 ? String.valueOf(hashCode) : String.valueOf(-hashCode);
-        if (hash.length() <= 4) return "Easycontrol_For_Car-" + hash;
-        else return "Easycontrol_For_Car-" + hash.substring(hash.length() - 4);
+        if (hash.length() <= 4) return "CarMirror-" + hash;
+        else return "CarMirror-" + hash.substring(hash.length() - 4);
     }
 }

@@ -220,4 +220,29 @@
   <string name="start_display_mirroring">屏幕镜像</string>
   <string name="start_application_transfer">应用流转</string>
 
+  <string name="pair_title">无线配对</string>
+  <string name="pair_step1_title">第 1 步：在手机上打开配对码</string>
+  <string name="pair_step1_detail">手机和车机连同一个 Wi-Fi（或者车机连手机热点），然后在手机上打开：\n设置 → 开发者选项 → 无线调试 → 使用配对码配对设备\n弹窗出现后先不要关掉。</string>
+  <string name="pair_step2_title">第 2 步：输入配对码</string>
+  <string name="pair_searching">正在搜索手机…</string>
+  <string name="pair_found">已找到手机 %1$s\n请输入手机弹窗上显示的 6 位配对码</string>
+  <string name="pair_not_found">还没找到手机，正在继续搜索…\n请确认手机停留在配对码弹窗，并且和车机在同一网络。也可以点下方“手动输入”。</string>
+  <string name="pair_code_hint">6 位配对码</string>
+  <string name="pair_run_pair">配对并添加设备</string>
+  <string name="pair_running">正在配对…</string>
+  <string name="pair_need_ip">还没有找到手机，请等待自动搜索，或在下方手动输入 IP 和配对端口</string>
+  <string name="pair_need_code">请输入 6 位配对码</string>
+  <string name="pair_failed_detail">❌ 配对失败：请检查配对码是否正确，以及手机上的配对码弹窗是否还在（弹窗关闭后需要重新打开）</string>
+  <string name="pair_finding_port">配对成功，正在查找手机的连接端口…</string>
+  <string name="pair_added">✅ 已添加设备 %1$s\n返回主页面点击它就能连接</string>
+  <string name="pair_added_warn">⚠️ 已添加设备 %1$s，但测试连接失败：%2$s</string>
+  <string name="pair_no_connect_port">配对成功，但没找到手机的无线调试端口。\n请在手机“无线调试”页面查看“IP 地址和端口”，回到主页面手动添加设备。</string>
+  <string name="pair_manual">▸ 找不到手机？手动输入 / 高级设置</string>
+  <string name="pair_manual_detail">手机“使用配对码配对设备”弹窗里会显示 IP 地址和端口（这个是配对端口）。</string>
+  <string name="pair_legacy">兼容模式：开启 5555 端口</string>
+  <string name="pair_legacy_detail">一般不需要。只有新方式连不上时才用：填手机“无线调试”页面上的端口。</string>
+  <string name="pair_device_name">手机 %1$s</string>
+  <string name="error_adb_unreachable">连不上手机：请确认手机已开启“无线调试”（或 5555 端口），并且和车机在同一网络</string>
+  <string name="error_adb_tls_failed">加密连接失败：请先在“无线配对”页面完成配对</string>
+  <string name="error_adb_auth_failed">手机拒绝了连接：请在手机弹出的“是否允许调试”窗口点允许（建议勾选“始终允许”）</string>
 </resources>

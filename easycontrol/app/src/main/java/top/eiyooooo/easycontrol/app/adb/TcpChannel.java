@@ -7,17 +7,35 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.ByteBuffer;
 
+import javax.net.ssl.SSLSocket;
+
 public class TcpChannel implements AdbChannel {
   private final Socket socket = new Socket();
-  private final InputStream inputStream;
-  private final OutputStream outputStream;
+  private final String host;
+  private final int port;
+  private SSLSocket sslSocket;
+  private InputStream inputStream;
+  private OutputStream outputStream;
 
   public TcpChannel(String host, int port, boolean test) throws IOException {
+    this.host = host;
+    this.port = port;
     socket.setTcpNoDelay(true);
     socket.connect(new InetSocketAddress(host, port), 5000);
     if (test) socket.setSoTimeout(2200);
     inputStream = socket.getInputStream();
     outputStream = socket.getOutputStream();
+  }
+
+  // 收到 STLS 后，把当前连接升级为 TLS（Android 11+ 无线调试端口）
+  public void upgradeToTls() throws Exception {
+    sslSocket = AdbTls.wrap(socket, host, port);
+    inputStream = sslSocket.getInputStream();
+    outputStream = sslSocket.getOutputStream();
+  }
+
+  public boolean isTls() {
+    return sslSocket != null;
   }
 
   @Override
@@ -45,6 +63,10 @@ public class TcpChannel implements AdbChannel {
 
   @Override
   public void close() {
+    try {
+      if (sslSocket != null) sslSocket.close();
+    } catch (Exception ignored) {
+    }
     try {
       outputStream.close();
       inputStream.close();
