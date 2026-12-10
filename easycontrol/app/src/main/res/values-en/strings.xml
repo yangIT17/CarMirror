@@ -245,4 +245,5 @@
   <string name="error_adb_unreachable">Cannot reach the phone: make sure Wireless debugging (or port 5555) is on and both are on the same network</string>
   <string name="error_adb_tls_failed">Secure connection failed: please pair first on the Wireless pairing page</string>
   <string name="error_adb_auth_failed">The phone refused the connection: tap Allow on the "Allow debugging?" dialog (tick "Always allow")</string>
+  <string name="split_empty">Empty\nTap the Split button in another app window\'s toolbar\nto place it here</string>
 </resources>

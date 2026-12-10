@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 浮窗右下角的缩放手柄背景 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+  <corners android:topLeftRadius="10dp" />
+  <solid android:color="#80000000" />
+</shape>

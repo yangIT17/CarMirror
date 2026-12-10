@@ -26,4 +26,15 @@
   <color name="bar3">#6eaa84</color>
   <color name="bar4">#0A95FF</color>
 
+  <!-- 工具栏（浮窗 / 分屏），白天黑夜都用深色 -->
+  <color name="toolbarBackground">#E61C1D21</color>
+  <color name="toolbarStroke">#1FFFFFFF</color>
+  <color name="toolbarButton">#1AFFFFFF</color>
+  <color name="toolbarRipple">#40FFFFFF</color>
+  <color name="toolbarIcon">#F2FFFFFF</color>
+  <color name="toolbarDanger">#FFFF6B6B</color>
+  <color name="toolbarDangerBackground">#33FF6B6B</color>
+  <color name="toolbarHandle">#B3FFFFFF</color>
+  <color name="splitBackground">#FF000000</color>
+  <color name="splitEmptyText">#99FFFFFF</color>
 </resources>

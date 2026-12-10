@@ -245,4 +245,5 @@
   <string name="error_adb_unreachable">连不上手机：请确认手机已开启“无线调试”（或 5555 端口），并且和车机在同一网络</string>
   <string name="error_adb_tls_failed">加密连接失败：请先在“无线配对”页面完成配对</string>
   <string name="error_adb_auth_failed">手机拒绝了连接：请在手机弹出的“是否允许调试”窗口点允许（建议勾选“始终允许”）</string>
+  <string name="split_empty">空位\n在其他应用浮窗的工具栏里点“分屏”按钮，\n就能把它放到这里</string>
 </resources>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分屏页面：左右两个应用，中间分隔条可拖动调整大小，点一下分隔条交换左右 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/split_container"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@color/splitBackground"
+  android:orientation="horizontal">
+
+    <!-- 左侧画面 -->
+    <FrameLayout
+      android:id="@+id/left_slot"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1">
+
+      <TextView
+        android:id="@+id/left_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp"
+        android:padding="24dp"
+        android:text="@string/split_empty"
+        android:textColor="@color/splitEmptyText"
+        android:textSize="@dimen/middleFont" />
+
+      <FrameLayout
+        android:id="@+id/left_handle"
+        android:layout_width="120dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|center_horizontal"
+        android:visibility="gone">
+
+        <View
+          android:layout_width="56dp"
+          android:layout_height="6dp"
+          android:layout_gravity="center"
+          android:background="@drawable/bg_toolbar_handle" />
+      </FrameLayout>
+
+      <LinearLayout
+        android:id="@+id/left_toolbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="36dp"
+        android:background="@drawable/bg_toolbar"
+        android:elevation="10dp"
+        android:orientation="horizontal"
+        android:padding="6dp"
+        android:visibility="gone">
+
+        <ImageView
+          android:id="@+id/left_back"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/caret_left"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/left_home"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/o"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/left_recents"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/square"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/left_full"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/expand"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/left_window"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/ic_window"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/left_close"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button_danger"
+          android:padding="11dp"
+          android:src="@drawable/x"
+          android:tint="@color/toolbarDanger" />
+      </LinearLayout>
+    </FrameLayout>
+
+    <!-- 分隔条 -->
+    <FrameLayout
+      android:id="@+id/divider"
+      android:layout_width="24dp"
+      android:layout_height="match_parent"
+      android:background="@color/splitBackground">
+
+      <View
+        android:layout_width="6dp"
+        android:layout_height="72dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_split_divider_pill" />
+    </FrameLayout>
+
+    <!-- 右侧画面 -->
+    <FrameLayout
+      android:id="@+id/right_slot"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1">
+
+      <TextView
+        android:id="@+id/right_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp"
+        android:padding="24dp"
+        android:text="@string/split_empty"
+        android:textColor="@color/splitEmptyText"
+        android:textSize="@dimen/middleFont" />
+
+      <FrameLayout
+        android:id="@+id/right_handle"
+        android:layout_width="120dp"
+        android:layout_height="32dp"
+        android:layout_gravity="top|center_horizontal"
+        android:visibility="gone">
+
+        <View
+          android:layout_width="56dp"
+          android:layout_height="6dp"
+          android:layout_gravity="center"
+          android:background="@drawable/bg_toolbar_handle" />
+      </FrameLayout>
+
+      <LinearLayout
+        android:id="@+id/right_toolbar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="36dp"
+        android:background="@drawable/bg_toolbar"
+        android:elevation="10dp"
+        android:orientation="horizontal"
+        android:padding="6dp"
+        android:visibility="gone">
+
+        <ImageView
+          android:id="@+id/right_back"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/caret_left"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/right_home"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/o"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/right_recents"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/square"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/right_full"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/expand"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/right_window"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button"
+          android:padding="11dp"
+          android:src="@drawable/ic_window"
+          android:tint="@color/toolbarIcon" />
+        <ImageView
+          android:id="@+id/right_close"
+          android:layout_width="44dp"
+          android:layout_height="44dp"
+          android:layout_margin="3dp"
+          android:background="@drawable/bg_toolbar_button_danger"
+          android:padding="11dp"
+          android:src="@drawable/x"
+          android:tint="@color/toolbarDanger" />
+      </LinearLayout>
+    </FrameLayout>
+
+</LinearLayout>

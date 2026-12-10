@@ -391,6 +391,7 @@ public class SmallView extends ViewOutlineProvider {
       clientView.changeToFull();
       barViewTimer();
     });
+    smallView.buttonSplit.setOnClickListener(v -> clientView.changeToSplit());
     smallView.buttonClose.setOnClickListener(v -> {
       clientView.updateDevice();
       clientView.onClose.run();
