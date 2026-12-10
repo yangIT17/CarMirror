@@ -20,6 +20,8 @@ import top.eiyooooo.easycontrol.app.entity.AppData
 import top.eiyooooo.easycontrol.app.entity.Device
 import java.io.File
 import java.io.FileOutputStream
+import java.text.Collator
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.Executors
 
@@ -197,14 +199,27 @@ class CarController(private val context: Context) : ClientHost {
     }
   }
 
+  // 手机返回的格式：包名<!@r@!>应用名<!@r@!>…，每个应用之间用 <!@n@!> 分隔
   private fun loadApps(target: Device): List<PhoneApp> {
-    val output = Adb.getStringResponseFromServer(target, "getAllAppInfo", "app_type=1")
-    val result = ArrayList<PhoneApp>()
+    // 优先只读桌面上能看到的应用；读不到（比如手机端服务太旧）就退回读全部用户应用
+    var output = try {
+      Adb.getStringResponseFromServer(target, "getLauncherApps")
+    } catch (e: Exception) {
+      ""
+    }
+    if (!output.contains("<!@r@!>")) output = Adb.getStringResponseFromServer(target, "getAllAppInfo", "app_type=1")
+    val result = LinkedHashMap<String, PhoneApp>()
     for (info in output.split("<!@n@!>")) {
       val parts = info.split("<!@r@!>")
-      if (parts.size > 1 && parts[1].isNotBlank()) result.add(PhoneApp(parts[0].trim(), parts[1].trim()))
+      if (parts.size < 2) continue
+      val pkg = parts[0].trim()
+      if (pkg.isEmpty() || pkg == context.packageName) continue
+      val label = parts[1].trim().ifEmpty { pkg }
+      result[pkg] = PhoneApp(label, pkg)
     }
-    return result.sortedBy { it.label }
+    // 按应用名排序，中文按拼音
+    val collator = Collator.getInstance(Locale.CHINA)
+    return result.values.sortedWith { a, b -> collator.compare(a.label, b.label) }
   }
 
   // 图标缓存在车机本地，第二次打开就很快

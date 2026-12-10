@@ -354,6 +354,26 @@ public class Channel {
         return null;
     }
 
+    // 桌面上能看到的应用（有启动图标的应用，包括电话、短信等系统应用），格式：包名<!@r@!>应用名<!@n@!>…
+    public String getLauncherApps() throws InvocationTargetException, IllegalAccessException {
+        Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);
+        mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);
+        List<ResolveInfo> appList;
+        if (context != null) appList = context.getPackageManager().queryIntentActivities(mainIntent, 0);
+        else appList = IPackageManager.queryIntentActivities(mainIntent, null, 0, 0);
+        if (appList == null) return "";
+        StringBuilder builder = new StringBuilder();
+        java.util.HashSet<String> seen = new java.util.HashSet<>();
+        for (ResolveInfo resolveInfo : appList) {
+            String packageName = resolveInfo.activityInfo.packageName;
+            if (!seen.add(packageName)) continue;
+            PackageInfo packageInfo = getPackageInfo(packageName);
+            if (packageInfo == null || packageInfo.applicationInfo == null) continue;
+            builder.append(packageName).append("<!@r@!>").append(getLabel(packageInfo.applicationInfo)).append("<!@n@!>");
+        }
+        return builder.toString();
+    }
+
     public String getAppMainActivity(String packageName) {
         if (context != null) {
             PackageManager pm = context.getPackageManager();

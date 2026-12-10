@@ -129,6 +129,10 @@ public class Server {
                     postResponse(channel.getAllAppInfo(appType));
                     break;
                 }
+                case "/getLauncherApps": {
+                    postResponse(channel.getLauncherApps());
+                    break;
+                }
                 case "/getAppDetail": {
                     String packageName = request.get("package");
                     if (packageName == null) throw new Exception("parameter 'package' not found");

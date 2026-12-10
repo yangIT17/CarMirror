@@ -166,7 +166,17 @@ public class Adb {
     return new String(getResponse(request, args), StandardCharsets.UTF_8);
   }
 
+  // 同一时间只能有一个请求在用 serverShell，否则多个线程的数据会串在一起。
+  // 注意不能用 synchronized(this)：读数据的线程也要锁 this 来唤醒等待者，会死锁
+  private final Object requestLock = new Object();
+
   private byte[] getResponse(String request, String[] args) throws Exception {
+    synchronized (requestLock) {
+      return getResponseLocked(request, args);
+    }
+  }
+
+  private byte[] getResponseLocked(String request, String[] args) throws Exception {
     StringBuilder sb = new StringBuilder();
     sb.append("/").append(request).append("?");
     for (String arg : args) {
@@ -260,6 +270,12 @@ public class Adb {
   }
 
   public final Bitmap getRemoteIcon(String packageName) throws Exception {
+    synchronized (requestLock) {
+      return getRemoteIconLocked(packageName);
+    }
+  }
+
+  private Bitmap getRemoteIconLocked(String packageName) throws Exception {
     String path = getStringResponse("getIcon", "package=" + packageName);
     if (!path.endsWith(".png")) throw new Exception("get icon fail");
     BufferStream bufferStream = open("sync:", false);
