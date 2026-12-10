@@ -62,7 +62,7 @@ public class Server {
     private void postResponse(String response) {
         try {
             if (response == null) response = "null";
-            L.d("RESPONSE: " + response);
+            L.d("RESPONSE: " + (response.length() > 200 ? response.substring(0, 200) + "…(" + response.length() + ")" : response));
             byte[] responseBytes = response.getBytes(StandardCharsets.UTF_8);
             outputStream.writeInt(responseBytes.length);
             outputStream.writeInt(responseBytes.length);
@@ -127,6 +127,12 @@ public class Server {
                     if (line == null) throw new Exception("parameter 'app_type' not found");
                     int appType = Integer.parseInt(line);
                     postResponse(channel.getAllAppInfo(appType));
+                    break;
+                }
+                case "/getIconData": {
+                    String packageName = request.get("package");
+                    if (packageName == null) throw new Exception("parameter 'package' not found");
+                    postResponse(channel.getIconData(packageName));
                     break;
                 }
                 case "/getLauncherApps": {

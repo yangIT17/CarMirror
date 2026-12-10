@@ -126,6 +126,20 @@ public class Channel {
         return path;
     }
 
+    // 直接把图标作为 Base64 文本返回（缩小到最大 192 像素），车机一次请求就能拿到，不用再从手机拉文件
+    public synchronized String getIconData(String packageName) throws Exception {
+        Bitmap bitmap = Drawable2Bitmap(packageName);
+        if (bitmap == null) return "";
+        int max = Math.max(bitmap.getWidth(), bitmap.getHeight());
+        if (max > 192) {
+            float scale = 192f / max;
+            bitmap = Bitmap.createScaledBitmap(bitmap, Math.max(1, Math.round(bitmap.getWidth() * scale)), Math.max(1, Math.round(bitmap.getHeight() * scale)), true);
+        }
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream);
+        return android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.NO_WRAP);
+    }
+
     public synchronized Bitmap Drawable2Bitmap(String packageName) throws
             InvocationTargetException, IllegalAccessException {
         Drawable icon;

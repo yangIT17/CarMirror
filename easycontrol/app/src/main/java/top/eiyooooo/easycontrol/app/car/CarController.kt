@@ -59,6 +59,8 @@ class CarController(private val context: Context) : ClientHost {
   private val io = Executors.newSingleThreadExecutor()
   private val prefs = context.getSharedPreferences("car", Context.MODE_PRIVATE)
   @Volatile private var searching = false
+  // 正在打开应用时暂停加载图标，把和手机的通道让给打开应用的请求
+  @Volatile private var openingCount = 0
 
   private fun ui(block: () -> Unit) {
     AppData.uiHandler.post(block)
@@ -229,6 +231,11 @@ class CarController(private val context: Context) : ClientHost {
     for (app in list) {
       io.execute {
         if (device?.uuid != target.uuid) return@execute
+        var waited = 0
+        while (openingCount > 0 && waited < 20000) {
+          Thread.sleep(200)
+          waited += 200
+        }
         val file = File(dir, app.pkg + ".png")
         val cached: Bitmap? = if (file.isFile) BitmapFactory.decodeFile(file.path) else null
         val bitmap: Bitmap? = cached ?: fetchIcon(target, app.pkg, file)
@@ -279,6 +286,7 @@ class CarController(private val context: Context) : ClientHost {
     running.add(0, r)
     current = r
     screen = Screen.App
+    openingCount++
     Client.pendingHost = this
     r.client = Client(copy, null, 1)
   }
@@ -312,12 +320,17 @@ class CarController(private val context: Context) : ClientHost {
   }
 
   override fun onClientReady(client: Client) {
-    running.firstOrNull { it.client === client }?.loading = false
+    val r = running.firstOrNull { it.client === client } ?: return
+    if (r.loading) openingCount = maxOf(0, openingCount - 1)
+    r.loading = false
   }
 
   override fun onClientReleased(client: Client) {
     val r = running.firstOrNull { it.client === client } ?: return
-    if (r.loading) message = "打开 ${r.app.label} 失败，请再试一次"
+    if (r.loading) {
+      openingCount = maxOf(0, openingCount - 1)
+      message = "打开 ${r.app.label} 失败，请再试一次。如果一直失败，可以在经典界面里查看日志"
+    }
     removeRunning(r)
   }
 

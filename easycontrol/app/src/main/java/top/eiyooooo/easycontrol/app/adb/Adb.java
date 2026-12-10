@@ -168,11 +168,15 @@ public class Adb {
 
   // 同一时间只能有一个请求在用 serverShell，否则多个线程的数据会串在一起。
   // 注意不能用 synchronized(this)：读数据的线程也要锁 this 来唤醒等待者，会死锁
-  private final Object requestLock = new Object();
+  // 公平锁：先来先服务，打开应用的请求不会被一长串图标请求挤到超时
+  private final java.util.concurrent.locks.ReentrantLock requestLock = new java.util.concurrent.locks.ReentrantLock(true);
 
   private byte[] getResponse(String request, String[] args) throws Exception {
-    synchronized (requestLock) {
+    requestLock.lock();
+    try {
       return getResponseLocked(request, args);
+    } finally {
+      requestLock.unlock();
     }
   }
 
@@ -270,8 +274,21 @@ public class Adb {
   }
 
   public final Bitmap getRemoteIcon(String packageName) throws Exception {
-    synchronized (requestLock) {
+    // 新版手机端服务直接返回 Base64 图标，一次请求就完成
+    try {
+      String data = getStringResponse("getIconData", "package=" + packageName);
+      if (!data.isEmpty() && !data.startsWith("Unknown") && !data.contains(" ")) {
+        byte[] bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT);
+        Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+        if (bitmap != null) return bitmap;
+      }
+    } catch (Exception ignored) {
+    }
+    requestLock.lock();
+    try {
       return getRemoteIconLocked(packageName);
+    } finally {
+      requestLock.unlock();
     }
   }
 

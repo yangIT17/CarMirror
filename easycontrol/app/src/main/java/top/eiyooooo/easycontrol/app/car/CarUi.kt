@@ -68,6 +68,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.max
+import kotlin.math.min
 
 /** 新界面的配色：深色底，绿色点缀（和设计稿一致） */
 object CarColors {
@@ -233,8 +234,13 @@ fun HomeScreen(c: CarController, activity: Activity) {
     }
 
     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-      val cols = max(3, (maxWidth / 190.dp).toInt())
-      val rows = max(2, (maxHeight / 190.dp).toInt())
+      // 屏幕小时缩小图标，保证每一行的图标和名字都完整显示
+      val dotsHeight = 24f
+      val gridHeight = maxHeight.value - dotsHeight
+      val rows = max(1, min(3, (gridHeight / 120f).toInt()))
+      val cellHeight = gridHeight / rows
+      val iconSize = (cellHeight - 52f).coerceIn(48f, 104f).toInt()
+      val cols = max(3, min(6, (maxWidth.value / max(150f, iconSize + 60f)).toInt()))
       val perPage = cols * rows
       val pages = (c.apps.size + perPage - 1) / perPage
       val pagerState = rememberPagerState(pageCount = { pages })
@@ -247,7 +253,7 @@ fun HomeScreen(c: CarController, activity: Activity) {
                 for (col in 0 until cols) {
                   val index = row * cols + col
                   Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    if (index < items.size) AppTile(c, items[index])
+                    if (index < items.size) AppTile(c, items[index], iconSize)
                   }
                 }
               }
@@ -268,14 +274,14 @@ fun HomeScreen(c: CarController, activity: Activity) {
 }
 
 @Composable
-fun AppTile(c: CarController, app: PhoneApp) {
+fun AppTile(c: CarController, app: PhoneApp, iconSize: Int) {
   Column(
-    Modifier.width(150.dp).clip(RoundedCornerShape(20.dp)).clickable { c.open(app) }.padding(vertical = 8.dp),
+    Modifier.width((iconSize + 46).dp).clip(RoundedCornerShape(20.dp)).clickable { c.open(app) }.padding(vertical = 4.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(10.dp)
+    verticalArrangement = Arrangement.spacedBy(8.dp)
   ) {
-    AppIcon(app.pkg, app.label, c.icons[app.pkg], 104, 28)
-    Text(app.label, color = CarColors.Text, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    AppIcon(app.pkg, app.label, c.icons[app.pkg], iconSize, iconSize * 27 / 100)
+    Text(app.label, color = CarColors.Text, fontSize = if (iconSize < 80) 14.sp else 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
   }
 }
 

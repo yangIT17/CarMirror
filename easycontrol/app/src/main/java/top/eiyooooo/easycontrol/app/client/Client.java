@@ -57,6 +57,8 @@ public class Client {
   private final Thread loadingTimeOutThread;
   private final Thread keepAliveThread;
   private static final int timeoutDelay = 5 * 1000;
+  // 打开应用（启动手机端服务、创建虚拟屏、打开应用）允许的时间
+  private static final int startTimeout = 15 * 1000;
   private long lastKeepAliveTime;
   public int multiLink = 0; // 0为单连接，1为多连接主，2为多连接从
 
@@ -98,7 +100,7 @@ public class Client {
     // 连接
     loadingTimeOutThread = new Thread(() -> {
       try {
-        Thread.sleep(timeoutDelay);
+        Thread.sleep(startTimeout);
         if (startThread != null) startThread.interrupt();
         if (loading.first.getParent() != null) AppData.windowManager.removeView(loading.first);
         release(null);
