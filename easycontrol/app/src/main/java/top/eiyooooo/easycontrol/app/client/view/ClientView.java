@@ -41,6 +41,7 @@ public class ClientView implements TextureView.SurfaceTextureListener {
   private final MiniView miniView;
   private FullActivity fullView;
   private SplitActivity splitView;
+  private EmbedSlot embedSlot;
 
   private Pair<Integer, Integer> realDeviceSize;
   private Pair<Integer, Integer> videoSize;
@@ -170,6 +171,8 @@ public class ClientView implements TextureView.SurfaceTextureListener {
    * 3:Full
    * <p>
    * 4:Split（分屏）
+   * <p>
+   * 5:Embed（新界面里内嵌显示）
    */
   public int viewMode;
   public boolean needResumeToSmall = false;
@@ -209,6 +212,7 @@ public class ClientView implements TextureView.SurfaceTextureListener {
 
   public synchronized void hide(boolean isRelease) {
     if (splitView != null) splitView.detach(this);
+    if (embedSlot != null) embedSlot.detach(this);
     if (fullView != null) fullView.hide();
     if (smallView != null) smallView.hide();
     if (miniView != null) miniView.hide();
@@ -221,6 +225,10 @@ public class ClientView implements TextureView.SurfaceTextureListener {
 
   public void setSplitView(SplitActivity splitView) {
     this.splitView = splitView;
+  }
+
+  public void setEmbedSlot(EmbedSlot embedSlot) {
+    this.embedSlot = embedSlot;
   }
 
   private static final float aspectRatioThreshold = 0.15f;

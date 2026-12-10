@@ -23,16 +23,24 @@
     android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"
     android:usesCleartextTraffic="true"
     tools:targetApi="31">
+    <!-- 新界面（CarPlay 风格），作为启动页 -->
     <activity
-      android:name=".MainActivity"
-      android:configChanges="keyboardHidden|screenSize|orientation"
-      android:exported="true">
+      android:name=".car.CarActivity"
+      android:configChanges="keyboardHidden|keyboard|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
+      android:exported="true"
+      android:launchMode="singleTask"
+      android:theme="@style/CarTheme">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
 
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
+    <!-- 原来的设备列表界面（经典界面），从新界面的设置里进入 -->
+    <activity
+      android:name=".MainActivity"
+      android:configChanges="keyboardHidden|screenSize|orientation"
+      android:exported="false" />
     <activity
       android:name=".MonitorActivity"
       android:configChanges="keyboardHidden|screenSize|orientation|uiMode"

@@ -1,5 +1,8 @@
 plugins {
   id 'com.android.application' version '8.7.3'
+  // 新界面用 Kotlin + Jetpack Compose 编写
+  id 'org.jetbrains.kotlin.android' version '2.0.21'
+  id 'org.jetbrains.kotlin.plugin.compose' version '2.0.21'
 }
 
 // 可选的正式签名：在 easycontrol 目录下放一个 keystore.properties（不要提交到 Git），内容见 BUILD_WINDOWS.md
@@ -21,8 +24,8 @@ android {
     applicationId 'io.github.carmirror'
     minSdk 21
     targetSdk 34
-    versionCode 20200
-    versionName "2.2.0"
+    versionCode 30000
+    versionName "3.0.0"
     ndk {
       abiFilters "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
     }
@@ -33,6 +36,7 @@ android {
   buildFeatures {
     viewBinding true
     buildConfig true
+    compose true
   }
 
   signingConfigs {
@@ -64,8 +68,12 @@ android {
   }
 
   compileOptions {
-    sourceCompatibility JavaVersion.VERSION_1_8
-    targetCompatibility JavaVersion.VERSION_1_8
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  kotlinOptions {
+    jvmTarget = '17'
   }
 
   packaging {
@@ -85,4 +93,11 @@ dependencies {
   implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:4.3'
   // TLS 1.3（Android 11+ 无线调试直连），老车机系统自带的 TLS 不支持 1.3
   implementation 'org.conscrypt:conscrypt-android:2.5.2'
+
+  // 新界面：Jetpack Compose
+  implementation platform('androidx.compose:compose-bom:2024.12.01')
+  implementation 'androidx.compose.ui:ui'
+  implementation 'androidx.compose.foundation:foundation'
+  implementation 'androidx.compose.material3:material3'
+  implementation 'androidx.activity:activity-compose:1.9.3'
 }

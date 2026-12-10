@@ -37,4 +37,5 @@
   <color name="toolbarHandle">#B3FFFFFF</color>
   <color name="splitBackground">#FF000000</color>
   <color name="splitEmptyText">#99FFFFFF</color>
+  <color name="carBackground">#FF0E1013</color>
 </resources>

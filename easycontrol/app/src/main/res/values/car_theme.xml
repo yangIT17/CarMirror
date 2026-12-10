@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- 新界面（车镜主界面）用的深色主题 -->
+  <style name="CarTheme" parent="android:Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowBackground">@color/carBackground</item>
+    <item name="android:statusBarColor">@color/carBackground</item>
+    <item name="android:navigationBarColor">@color/carBackground</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+</resources>

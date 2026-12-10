@@ -40,6 +40,8 @@
 
 同步成功的标志是底部没有红色报错，左边的工程树里能看到 `app` 和 `server` 两个模块。
 
+> 从 3.0.0 开始，项目用到了 Kotlin 和 Jetpack Compose，第一次同步要多下载几百 MB 的依赖，会比之前慢一些。
+
 ## 4. 编译测试版（debug）
 
 打开 Android Studio 底部的 **Terminal**，当前目录应该就是 `D:\CarMirror\easycontrol`，运行：

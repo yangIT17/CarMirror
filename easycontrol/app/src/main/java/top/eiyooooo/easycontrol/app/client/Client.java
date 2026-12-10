@@ -64,7 +64,13 @@ public class Client {
   private static final boolean supportH265 = PublicTools.isDecoderSupport("hevc");
   private static final boolean supportOpus = PublicTools.isDecoderSupport("opus");
 
+  // 新界面接管显示时设置（见 ClientHost），只对下一个创建的 Client 生效
+  public static volatile ClientHost pendingHost;
+  private final ClientHost host;
+
   public Client(Device device, UsbDevice usbDevice, int mode) {
+    host = pendingHost;
+    pendingHost = null;
     for (Client client : allClient) {
       if (client.uuid.equals(device.uuid)) {
         if (client.multiLink == 0) client.changeMultiLinkMode(1);
@@ -119,7 +125,8 @@ public class Client {
         connectServer();
         AppData.uiHandler.post(() -> {
           if (device.nightModeSync) controlPacket.sendNightModeEvent(AppData.nightMode);
-          if (AppData.setting.getAlwaysFullMode() || device.defaultFull) clientView.changeToFull();
+          if (host != null) host.onClientReady(this);
+          else if (AppData.setting.getAlwaysFullMode() || device.defaultFull) clientView.changeToFull();
           else clientView.changeToSmall();
         });
       } catch (Exception e) {
@@ -131,7 +138,9 @@ public class Client {
         keepAliveThread.start();
       }
     });
-    if (AppData.setting.getAlwaysFullMode()) PublicTools.logToast(AppData.main.getString(R.string.loading_text));
+    if (host != null) {
+      // 新界面自己显示加载状态，不弹出悬浮的加载框
+    } else if (AppData.setting.getAlwaysFullMode()) PublicTools.logToast(AppData.main.getString(R.string.loading_text));
     else AppData.windowManager.addView(loading.first, loading.second);
     loadingTimeOutThread.start();
     startThread.start();
@@ -358,9 +367,10 @@ public class Client {
     if (status == -1) return;
     status = -1;
     allClient.remove(this);
+    if (host != null) AppData.uiHandler.post(() -> host.onClientReleased(this));
     if (error != null) {
       PublicTools.logToast(error);
-      if (AppData.setting.getShowReconnect())
+      if (host == null && AppData.setting.getShowReconnect())
         AppData.uiHandler.postDelayed(() -> AppData.myBroadcastReceiver.handleReconnect(clientView.deviceOriginal, mode), 500);
     }
     for (int i = 0; i < 7; i++) {
